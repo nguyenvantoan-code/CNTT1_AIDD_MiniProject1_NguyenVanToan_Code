@@ -3,6 +3,7 @@
 const { runList, runTotal } = require('./commands/report');
 const { runAdd } = require('./commands/add');
 const { runDelete } = require('./commands/delete');
+const { runRemain } = require('./commands/remain');
 
 const USAGE = [
   'Cách dùng:',
@@ -10,6 +11,7 @@ const USAGE = [
   '  node src/app.js list [YYYY-MM]                                 các khoản chi của tháng',
   '  node src/app.js total [YYYY-MM]                                tổng theo danh mục so với hạn mức',
   '  node src/app.js delete <mã khoản chi>                          xóa một khoản chi của tháng này',
+  '  node src/app.js remain [mã danh mục]                         số tiền còn được tiêu mỗi ngày trong tháng',
 ];
 
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['list', '2026-12'].
@@ -20,6 +22,7 @@ function run(params) {
   if (cmd === 'list') return runList(rest);
   if (cmd === 'total') return runTotal(rest);
   if (cmd === 'delete') return runDelete(rest);
+  if (cmd === 'remain') return runRemain(rest);
   return { code: 1, errors: USAGE };
 }
 

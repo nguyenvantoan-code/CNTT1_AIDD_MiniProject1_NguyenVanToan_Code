@@ -5,6 +5,7 @@
 - `npm test`: chạy bộ test hợp đồng trong `test/contract.test.js`.
 - `node scripts/try.js list`: chạy thử lệnh `list` trên bản sao dữ liệu với `TODAY=2026-12-18`.
 - `node scripts/try.js total 2026-12`: chạy thử lệnh `total` cho tháng `2026-12` trên bản sao dữ liệu.
+- `node scripts/try.js remain`: chạy thử lệnh `remain` xem số tiền còn được tiêu mỗi ngày trong tháng hiện tại.
 
 ## Cấu trúc thư mục
 
