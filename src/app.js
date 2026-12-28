@@ -2,6 +2,7 @@
 // Hợp đồng các lệnh (kết quả in ra, câu lỗi, mã thoát): docs/contract.md.
 const { runList, runTotal } = require('./commands/report');
 const { runAdd } = require('./commands/add');
+const { runDelete } = require('./commands/delete');
 
 const USAGE = [
   'Cách dùng:',
@@ -18,6 +19,7 @@ function run(params) {
   if (cmd === 'add') return runAdd(rest);
   if (cmd === 'list') return runList(rest);
   if (cmd === 'total') return runTotal(rest);
+  if (cmd === 'delete') return runDelete(rest);
   return { code: 1, errors: USAGE };
 }
 
