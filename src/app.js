@@ -1,6 +1,7 @@
 // Sổ chi tiêu cá nhân. Chạy: node src/app.js <lệnh> [tham số]
 // Hợp đồng các lệnh (kết quả in ra, câu lỗi, mã thoát): docs/contract.md.
 const { runList, runTotal } = require('./commands/report');
+const { runAdd } = require('./commands/add');
 
 const USAGE = [
   'Cách dùng:',
@@ -14,6 +15,7 @@ const USAGE = [
 // Trả { code: mã thoát, lines: các dòng in ra màn hình (console.log), errors: các dòng báo lỗi (console.error) }.
 function run(params) {
   const [cmd, ...rest] = params || [];
+  if (cmd === 'add') return runAdd(rest);
   if (cmd === 'list') return runList(rest);
   if (cmd === 'total') return runTotal(rest);
   return { code: 1, errors: USAGE };
